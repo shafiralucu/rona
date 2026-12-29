@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DISCLAIMER_SHORT } from "@/data/disclaimer";
 import { Logo } from "./logo";
 
 export function SiteFooter() {
@@ -8,11 +9,11 @@ export function SiteFooter() {
         <div className="max-w-md">
           <Logo />
           <p className="mt-3 text-muted">
-            Check your result with real fabric and lipstick in daylight before you buy anything.
+            {DISCLAIMER_SHORT} Check your result with real fabric and lipstick in daylight before you buy anything.
           </p>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6">
-          {[["/analysis", "Start the test"], ["/seasons", "12 seasons"], ["/analysis/photo", "Photo studio"], ["/guide", "Guide"], ["/guide#privacy", "Photo privacy"], ["/result", "My result"]].map(([href, label]) => (
+          {[["/analysis", "Start the test"], ["/seasons", "12 seasons"], ["/analysis/photo", "Photo studio"], ["/guide", "Guide"], ["/guide#privacy", "Photo privacy"], ["/guide#disclaimer", "Disclaimer"], ["/result", "My result"]].map(([href, label]) => (
             <Link key={href} href={href ?? "/"} className="inline-flex min-h-11 items-center font-medium hover:text-berry hover:underline">{label}</Link>
           ))}
         </nav>

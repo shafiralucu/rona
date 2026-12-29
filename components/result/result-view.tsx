@@ -7,6 +7,7 @@ import { Meter } from "@/components/meter";
 import { PaletteArch } from "@/components/palette-arch";
 import { AlternativesSection, Band, CarefulSection, HairMetalSection, MakeupSection, OutfitSection, PaletteSection, ShoppingSection } from "@/components/season/sections";
 import { toast } from "@/components/toaster";
+import { DISCLAIMER_SHORT } from "@/data/disclaimer";
 import { SEASONS } from "@/data/seasons";
 import { CONFIDENCE_LABEL } from "@/lib/color/confidence";
 import { explainAxes, explainRunnerUp } from "@/lib/color/explain";
@@ -18,6 +19,7 @@ import { downloadCanvas, drawPaletteCard, drawShareCard } from "@/lib/share/card
 import { BASE_PATH } from "@/lib/site";
 import { decodeShare, encodeShare } from "@/lib/share/url";
 import { quizStore, resultStore, useHydrated } from "@/lib/storage";
+import { MakeupPicks } from "./makeup-picks";
 import { PaletteCompare } from "./palette-compare";
 
 const subscribeHash = (cb: () => void) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
@@ -111,6 +113,7 @@ function Result({ own, data, usedPhoto, scan }: { own: AnalysisResult | null; da
               {own && <div><dt className="text-sm text-muted">Confidence</dt><dd className="text-lg font-semibold" data-testid="confidence">{CONFIDENCE_LABEL[own.confidence]}</dd></div>}
             </dl>
             {own && <p className="mt-2 max-w-xl text-muted">{(scan ? SCAN_CONFIDENCE_NOTE : CONFIDENCE_NOTE)[own.confidence]}</p>}
+            <p className="mt-4 max-w-xl text-sm text-muted">{DISCLAIMER_SHORT} <Link href="/guide#disclaimer" className="prose-link">Read the disclaimer</Link></p>
           </div>
           <div className="mx-auto w-full max-w-[19rem] rounded-[28px] border-4 bg-swatch-card p-7 lg:max-w-sm" style={{ borderColor: accent }}><PaletteArch season={season} /></div>
         </div>
@@ -126,6 +129,8 @@ function Result({ own, data, usedPhoto, scan }: { own: AnalysisResult | null; da
       )}
 
       <Band id="palette" tone="white" title="Your 24 best colors" intro="Tap a color to copy its HEX code."><PaletteSection season={season} /></Band>
+
+      <Band id="shades" title="Makeup shades to try" intro={`Real shades from Indonesian brands, picked from ${scan ? "the colors in your photo" : `the ${season.name} palette`}.`}><MakeupPicks season={season} scan={scan} /></Band>
 
       <Band id="save" tone="soft" title="Save and share" intro="Your result is saved on this device. A shared link contains only the season and four scores.">
         <div className="flex flex-wrap gap-3">
@@ -163,7 +168,7 @@ function Result({ own, data, usedPhoto, scan }: { own: AnalysisResult | null; da
         <PaletteCompare primary={season.id} runnerUp={runner.id} />
         <Link href="/analysis/photo" className="btn-secondary mt-6">Try both in the photo studio</Link>
       </Band>
-      <Band id="makeup" tone="white" title="Makeup" intro="These are shade families. Use them to find a match in any brand."><MakeupSection season={season} /></Band>
+      <Band id="makeup" tone="white" title="Makeup colors for any brand" intro="These are shade families. Use them to find a match in any brand."><MakeupSection season={season} /></Band>
       <Band id="hair" title="Hair and jewelry"><HairMetalSection season={season} /></Band>
       <Band id="careful" tone="white" title="Colors to be careful with" intro="These eight are harder to wear right next to your face."><CarefulSection season={season} /></Band>
       <Band id="outfits" tone="soft" title="Three outfits"><OutfitSection season={season} /></Band>

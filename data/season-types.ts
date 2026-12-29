@@ -13,24 +13,9 @@ export const MAKEUP_LABEL: Record<MakeupCategory, string> = {
   eyeliner: "Eyeliner", bronzer: "Bronzer and contour", highlighter: "Highlighter",
 };
 
-/** A shade family, never a branded product. `id` is the join key for a future product table. */
+/** A shade family, never a branded product. Real products live in data/products.ts. */
 export type ShadeFamily = Swatch & { id: string };
 export type MakeupGuide = { note: string; shades: ShadeFamily[] };
-
-/**
- * Not used by the MVP. Fixes the shape a verified product must have so shades can be
- * mapped later without touching season data.
- */
-export type VerifiedProduct = {
-  id: string;
-  shadeFamilyIds: string[];
-  brand: string;
-  productName: string;
-  shadeName: string;
-  measuredHex: string;
-  verifiedAt: string;
-  verificationSource: string;
-};
 
 export type Outfit = { name: string; colors: Swatch[]; note: string };
 

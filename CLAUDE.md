@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Rona: a personal color analysis site for Indonesian and Southeast Asian users. Static Next.js App Router, TypeScript strict, Tailwind v4. No backend, accounts, analytics, external APIs or environment variables.
+Rona Personal Analyzer: a personal color analysis site for Indonesian and Southeast Asian users. Static Next.js App Router, TypeScript strict, Tailwind v4. No backend, accounts, analytics, external APIs or environment variables.
 
 ## Commands
 
@@ -29,7 +29,8 @@ One unit file: `npx vitest run tests/unit/score.test.ts`. One e2e file on one de
 - A photo result is never High confidence. Always keep the daylight and plain white or grey clothes reminder before the camera opens.
 - Never judge light quality from skin lightness. That would flag deep skin as a dark photo.
 - Always show a runner-up. Confidence is High, Medium or Needs another drape, never a percentage.
-- Recommend shade families, never brand products, until products are verified.
+- Brand products come only from `data/products.ts`, copied from the brand's own product page with the date. Never add a shade, name or HEX from memory or a review site. Everything else stays a shade family.
+- Shade picks are "shades to try", never an exact match. Keep the disclaimer on the test page, the result, the footer and `/guide#disclaimer`.
 - Every color shown needs a name and a HEX.
 
 ## Architecture
@@ -42,6 +43,7 @@ One unit file: `npx vitest run tests/unit/score.test.ts`. One e2e file on one de
 - `next.config.ts`: normal server build, or a static export under a subfolder when `GITHUB_PAGES=true`. Prefix hand-written URLs with `BASE_PATH` from `lib/site.ts`; links and the router do it themselves.
 - `lib/face.ts`, `lib/face-points.ts`: on-device face landmarks and where colors are sampled.
 - `lib/color/scan.ts`: `readScan` reduces a photo to three colors and light warnings; `analyzeScan` scores them. `lib/result.ts` picks which test the result comes from.
+- `data/products.ts`, `lib/color/match-makeup.ts`: verified brand shades and how they are picked from the photo and season.
 - `lib/storage.ts`: the only localStorage access. Stores answers or measured colors, not computed results, so scoring changes apply to saved results.
 - `lib/share/url.ts`: share link holds season and four axis scores in the URL hash.
 - `lib/share/cards.ts`: canvas PNG cards.

@@ -1,4 +1,4 @@
-# Product requirements: Rona MVP
+# Product requirements: Rona Personal Analyzer MVP
 
 ## Promise
 
@@ -33,13 +33,13 @@ The method is visible. Users see the colors measured in their photo and how each
 
 - Accounts, payment, backend, analytics
 - Season classification by a trained model. The face detector only locates the face; the scoring is a formula.
-- Branded product or shade recommendations
+- Exact makeup matching, prices or stock. Real shades are suggested as a starting point from `data/products.ts`
 - Indonesian version. The site was first written in Indonesian and is now English only.
 - Any claim of medical, dermatological or certified Sci/ART accuracy
 
 ## Assumptions
 
-- "Rona" is a working name. Trademark and domain availability were not checked.
+- "Rona Personal Analyzer" is a working name. Trademark and domain availability were not checked.
 - Users can judge "clearer" versus "more tired" when asked directly, and the unsure option catches the rest.
 - Users own a plain white or light grey top or hijab and can find daylight.
 - About 18 short questions fit in roughly 3 minutes. This has not been timed with real users.

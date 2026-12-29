@@ -1,5 +1,6 @@
 "use client";
 
+import { DISCLAIMER_SHORT } from "@/data/disclaimer";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
@@ -123,6 +124,7 @@ export function Scan() {
               <button type="button" className="btn-secondary" disabled={!hydrated} onClick={() => fileInput.current?.click()}>Upload a photo</button>
             </div>
             <p className="mt-5 text-muted">No camera? <Link href="/analysis/questions" className="prose-link">Answer questions instead</Link></p>
+            <p className="mt-3 text-sm text-muted">{DISCLAIMER_SHORT} <Link href="/guide#disclaimer" className="prose-link">Read the disclaimer</Link></p>
           </div>
         </div>
       )}

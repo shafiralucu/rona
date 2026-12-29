@@ -46,6 +46,9 @@ test("webcam to result: reminders, capture, measured colors, studio, no photo le
   await page.getByRole("button", { name: "See my result" }).click();
   await expect(page).toHaveURL(/\/result$/);
   await expect(page.getByTestId("primary-season")).toBeInViewport();
+  await expect(page.getByTestId("base-shades").getByRole("listitem")).toHaveCount(3);
+  await expect(page.getByTestId("base-shades")).toContainText("Tan");
+  await expect(page.getByRole("main").getByText("They are not a professional color analysis or medical advice.")).toBeVisible();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.getByTestId("confidence")).not.toHaveText("High");
   await expect(page.getByTestId("explanation")).toContainText("What we measured in your photo");

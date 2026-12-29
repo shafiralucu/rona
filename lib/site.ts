@@ -1,4 +1,4 @@
-export const BRAND = "Rona";
+export const BRAND = "Rona Personal Analyzer";
 export const TAGLINE = "Personal color test";
 
 /** Folder the site is served from, "" at a domain root. Next adds it to links; add it by hand to anything else. */

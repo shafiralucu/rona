@@ -156,3 +156,11 @@ Each hint has weight 0.4. The quiz carries about 7.5 for temperature and 2.8 for
 ## Calibrating later
 
 Collect quiz answers with consent alongside a studio result for at least a few dozen people per season family, across skin depths and including olive skin. Fit the centroids and weights, keep a held-out group, then set the confidence thresholds from the observed match rate.
+
+## From a result to makeup shades
+
+`lib/color/match-makeup.ts` suggests real shades from `data/products.ts`. Names and color codes were copied from the Make Over and Somethinc product pages. They are website swatches, not measurements.
+
+- Base: Make Over codes carry undertone (W, N, C) and depth (first digit, 0 to 7). Skin lightness picks the depth using `LEVEL_L`, an uncalibrated estimate. Measured temperature picks the letter. No white reference, possible olive skin or a temperature near zero all give N. The next lighter and darker steps are shown because exposure can shift lightness by a step.
+- Lipstick and blush: the smallest CIELAB distance to the season's shade families, up to 20. At most two per brand, each near a different family. Lipsticks lighter than the measured skin are left out. Blush is sheer, so it may be up to 8 L* lighter.
+- Without a photo there is no base suggestion.

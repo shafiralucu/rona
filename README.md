@@ -1,4 +1,4 @@
-# Rona
+# Rona Personal Analyzer
 
 Personal color analysis for Indonesian and Southeast Asian users. Users take a photo with a phone or webcam, or upload one, and get a season, a runner-up, a confidence level and an explanation based on the colors in the photo. Everything is read in the browser. A question test is available for people who prefer no photo.
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Faq, type FaqItem } from "@/components/faq";
+import { DISCLAIMER } from "@/data/disclaimer";
 
 export const metadata: Metadata = {
   title: "Guide to undertone, olive skin and draping",
@@ -33,6 +34,12 @@ const TOPICS = [
     "The test and the photo studio open your image in browser memory. There is no upload, and the site tells your browser to refuse connections to other servers. The photo is gone when you delete it, reload or close the page.",
     "Your device stores three average colors from the test photo (skin, brows, eyes) and which light checks failed. If you answer questions instead, it stores your answers. Shared links contain only the season and four scores.",
   ] },
+  { id: "shades", title: "How makeup shades are picked", body: [
+    "Base: we compare the lightness of your skin with the depth number in Make Over's shade codes, and your undertone with the letter (W warm, N neutral, C cool). You get one shade to try first, plus one lighter and one darker.",
+    "Lipstick and blush: we look for the product colors closest to your season's makeup colors, and leave out lipsticks lighter than your skin and blushes much lighter than it. If nothing is close enough, we say so.",
+    "Only brands that publish shade names and color codes on their own website are included. For now that is Make Over and Somethinc.",
+  ] },
+  { id: "disclaimer", title: "Disclaimer", body: DISCLAIMER },
 ];
 
 const VERIFY = [
@@ -49,7 +56,7 @@ const FAQ: FaqItem[] = [
   { q: "I am neutral. Do I still have a season?", a: "Yes. When temperature is in the middle, depth and clarity decide. Light, Deep, Soft and Bright each have a warm and a cool version that sit close together." },
   { q: "I got a different result from a second photo. Why?", a: "The light or camera settings were probably different. Take both in the same spot in daylight with the same white or grey top. If they still differ, you are likely between those two seasons." },
   { q: "My phone screen looks yellow. Does that matter?", a: "Yes. It does not change the photo test, but it changes how the palettes look to you. Turn off night mode and True Tone before you compare colors on screen." },
-  { q: "Why are there no brand recommendations?", a: "We have not measured any products yet. You get shade families such as coral peach or blue-based berry that you can match at any counter." },
+  { q: "Why is my favorite brand missing?", a: "We only list shades whose name and color code we could check on the brand's own website. For other brands, use the shade families in your result, such as coral peach or blue-based berry, and match them at the counter." },
 ];
 
 export default function GuidePage() {
