@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fff7f8;
+  --bg-soft: #fdecef;
+  --surface: #fffdfd;
+  --surface-pink: #fbdce3;
+  --blush-100: #fce7ec;
+  --blush-200: #f8cdd8;
+  --blush-300: #f2a9bc;
+  --blush-400: #e87a97;
+  --primary: #d94f73;
+  --primary-hover: #be365b;
+  --berry: #9e2a4b;
+  --plum-ink: #3b1d28;
+  --muted: #7a5a66;
+  --line: #f1d3db;
+  --gold: #c99a5b;
+  --neutral-stage: #f4f4f5;
+  --swatch-card: #ffffff;
+  --success: #1f6b45;
+  --success-bg: #e8f4ed;
+  --warning: #85500b;
+  --warning-bg: #fcf1dc;
+  --error: #ad2115;
+  --error-bg: #fcebe8;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-surface: var(--surface);
+  --color-surface-pink: var(--surface-pink);
+  --color-blush-100: var(--blush-100);
+  --color-blush-200: var(--blush-200);
+  --color-blush-300: var(--blush-300);
+  --color-blush-400: var(--blush-400);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-berry: var(--berry);
+  --color-ink: var(--plum-ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-stage: var(--neutral-stage);
+  --color-swatch-card: var(--swatch-card);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
+  --radius-card: 24px;
+  --shadow-card: 0 12px 32px rgba(190, 54, 91, 0.08);
+  --shadow-lift: 0 16px 36px rgba(190, 54, 91, 0.14);
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--plum-ink); font-family: var(--font-sans); line-height: 1.6; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, summary, select, label { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
+  ::selection { background: var(--blush-200); }
+}
+
+@layer components {
+  /* White on --primary is 3.9:1, which passes AA only as large bold text, hence 19px bold. */
+  .btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 py-2.5 text-center text-[1.1875rem] leading-tight font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-primary-hover disabled:translate-y-0 disabled:bg-blush-200 disabled:text-muted;
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line bg-surface px-6 py-2.5 text-center leading-tight font-semibold text-berry transition duration-200 hover:border-blush-300 hover:bg-blush-100 disabled:opacity-60;
+  }
+  .btn-quiet {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-3 font-semibold text-berry underline decoration-blush-300 underline-offset-4 hover:decoration-berry;
+  }
+  .card { @apply rounded-card border border-line bg-surface shadow-card; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full bg-surface-pink px-3 py-1 text-sm font-semibold text-berry; }
+  .filter-chip {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-surface px-4 text-sm font-semibold text-berry transition-colors hover:bg-blush-100 aria-pressed:border-berry aria-pressed:bg-berry aria-pressed:text-white;
+  }
+  .shell { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .prose-link { @apply font-semibold text-berry underline decoration-blush-300 underline-offset-4 hover:decoration-berry; }
+
+  /* Signature shape. --ar is width / height, so the top is always a true semicircle. */
+  .arch {
+    --ar: 0.8;
+    aspect-ratio: var(--ar);
+    border-radius: 50% 50% 20px 20px / calc(50% * var(--ar)) calc(50% * var(--ar)) 20px 20px;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
