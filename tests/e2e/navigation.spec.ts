@@ -17,3 +17,10 @@ test("every page opens at the top, also when the last one was scrolled down", as
   await page.waitForTimeout(700);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
+
+test("the footer links to Instagram and Threads", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.getByRole("link", { name: "@shfrly on Instagram" })).toHaveAttribute("href", "https://www.instagram.com/shfrly");
+  await expect(footer.getByRole("link", { name: "@shfrly on Threads" })).toHaveAttribute("href", "https://www.threads.com/@shfrly");
+});
